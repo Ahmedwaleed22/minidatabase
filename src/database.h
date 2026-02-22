@@ -1,13 +1,26 @@
-//
-// Created by Ahmed Waleed on 23/02/2026.
-//
+#ifndef DATABASE_H
+#define DATABASE_H
 
-#pragma once
-#include<string>
+#include <unordered_map>
+#include <string>
+#include <vector>
 
-#ifndef MINI_DATABASE_DATABASE_H
-#define MINI_DATABASE_DATABASE_H
+#include "Storage.h"
 
-int saveKey(const std::string& keyName, const std::string& value);
+class Database {
+public:
+    Database();
 
-#endif //MINI_DATABASE_DATABASE_H
+    // Execute tokenized command: ["put","key","value"]
+    void execute(const std::vector<std::string>& tokens);
+
+private:
+    std::unordered_map<std::string, std::string> memoryMap;
+    Storage storage;
+
+    void handlePut(const std::string& key, const std::string& value);
+    void handleGet(const std::string& key);
+    void handleDel(const std::string& key);
+};
+
+#endif

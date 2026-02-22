@@ -1,23 +1,23 @@
 #include<iostream>
 #include<filesystem>
+#include <map>
+
 #include "parser.h"
+#include "database.h"
 
 using namespace std;
 
-void createDataDirectory() {
-    std::filesystem::create_directories("data");
-
-}
-
 int main() {
-    createDataDirectory();
+    Database db;
 
-    string command;
-    cout << "> ";
-    getline(cin, command);
-    cout << endl;
+    std::string line;
 
-    parseCommand(command);
+    while (true) {
+        std::cout << "> ";
+        std::getline(std::cin, line);
 
-    return 1;
+        auto tokens = parseCommand(line);
+
+        db.execute(tokens);
+    }
 }

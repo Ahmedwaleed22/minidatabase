@@ -8,4 +8,6 @@ add_executable(mini_database src/main.cpp
         src/parser.h
         src/database.cpp
         src/database.h
+        src/storage.h
+        src/storage.cpp
 )

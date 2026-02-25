@@ -1,0 +1,66 @@
+name: Bug report
+description: Report a bug or regression in mini-database
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report!
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: Short summary of the bug.
+      placeholder: e.g. Crash when executing SELECT on empty table
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Clear, step-by-step instructions to reproduce the issue.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / stack traces
+      description: Paste any relevant logs or stack traces.
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: mini-database version / commit
+      placeholder: e.g. v0.1.0 or commit hash
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: e.g. macOS 15, Ubuntu 24.04, compiler version, etc.
+
